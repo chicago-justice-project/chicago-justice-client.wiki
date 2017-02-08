@@ -39,23 +39,32 @@ GET /api/article/count?
 ```
 where: {
   feedname: "ABC LOCAL",
-  groupBy: [{created: "day"}, "category"]
-}
+  created: {gt: 0129219129, lt: 1929312932},
+},
+groupBy: ["created day", "category"],
+sortBy: ["created asc"]
 ```
 
 #### Params
 
-- filter
-  - []
--
+- __where[PROP_NAME]__ `String|{gt,lt,gteq, ltel}`
+- __groupBy__ `Array<>
 
 
 #### Response
 
 ```
-{
+[{
   created: "Nov 12",
   count: 57,
   category: "homicide"
-}
+}, {
+  created: "Nov 12",
+  count: 24, 
+  category: "fraud"
+}, {
+  created: "Nov 13",
+  count: 16,
+  category: "homicide"
+}]
 ```
